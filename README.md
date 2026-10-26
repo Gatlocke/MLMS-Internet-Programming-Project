@@ -1,4 +1,4 @@
-# Team-8-Internet-Programming-Project
+# MLMS-Internet-Programming-Project
 
 A React/Vite starter for our shared capstone repository with three pages, shared navigation, and an API connection test.
 
