@@ -4,6 +4,7 @@ export default function About() {
       <h2>Team Bios</h2>
       <ul>
         <li>Myia Chambers: Computer Science major. I like coding for projects. </li>
+        <li>Oluwasegun Ajayi: University Studies major; Computer Science & Mathematics minor. I enjoy coding, organising documents and problem-solving. </li>
       </ul>
     </div>
   );
