@@ -32,3 +32,20 @@ Assignment7/
 ├── package.json
 └── vite.config.js
 ```
+
+## Routes
+| Path | Page |
+|------|------|
+| `/` | Home |
+| `/dashboard` | Workspace Dashboard |
+| `/about` | Team Bios |
+
+Navigation uses React Router without full-page reloads.
+Reusable components are in `src/components`; pages are in `src/pages`.
+
+## API
+Dashboard uses `useEffect` to fetch posts from
+https://jsonplaceholder.typicode.com/posts.
+It logs the returned array in the browser console and displays the first
+five titles. Internet access is required.
+
