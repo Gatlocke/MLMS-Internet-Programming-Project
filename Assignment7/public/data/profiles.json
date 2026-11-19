@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Alex Johnson", "classes": ["COSC-2465", "COSC-3300"] },
+  { "id": 2, "name": "Sam Rivera", "classes": ["COSC-2465", "COSC-3351"] },
+  { "id": 3, "name": "Jordan Smith", "classes": ["COSC-3300", "BIOL-1406"] }
+]
