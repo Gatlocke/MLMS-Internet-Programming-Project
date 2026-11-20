@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 
-export default function Search() {
+export default function Search({ extraProfiles = [] }) {
   const [profiles, setProfiles] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [filter, setFilter] = useState("");
   const [requested, setRequested] = useState([]);
   const [groups, setGroups] = useState([]);
@@ -10,14 +12,21 @@ export default function Search() {
 
   useEffect(() => {
     fetch("/data/profiles.json")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         console.log(data);
         setProfiles(data);
-      });
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
   }, []);
 
-  const shown = profiles.filter((p) =>
+  const allProfiles = [...profiles, ...extraProfiles];
+
+  const shown = allProfiles.filter((p) =>
     p.classes.some((c) => c.toLowerCase().includes(filter.toLowerCase()))
   );
 
@@ -35,6 +44,8 @@ export default function Search() {
   return (
     <div>
       <h2>Find a Study Group</h2>
+      {loading && <p>Loading profiles...</p>}
+      {error && <p>Could not load profiles: {error}</p>}
       <input
         placeholder="Filter by class code"
         value={filter}

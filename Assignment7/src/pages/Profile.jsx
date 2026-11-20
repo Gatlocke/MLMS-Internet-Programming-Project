@@ -1,16 +1,20 @@
 import { useState } from "react";
 
-export default function Profile() {
+export default function Profile({ onSave }) {
   const [name, setName] = useState("");
   const [classes, setClasses] = useState("");
   const [saved, setSaved] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSaved({
+    const profile = {
       name,
       classes: classes.split(",").map((c) => c.trim()),
-    });
+    };
+    onSave(profile);
+    setSaved(profile);
+    setName("");
+    setClasses("");
   };
 
   return (
