@@ -3,23 +3,78 @@
 Study Group Finder helps students find classmates studying the same subjects
 and organize study groups for exams.
 
-## Current Project Status
+## Current Status
 
-The current application is a React frontend prototype. It demonstrates
-profile creation, profile searching, study-request feedback, and temporary
-study-group listings.
+The application uses React and React Router for the frontend, with a
+TypeScript/Express API and PostgreSQL storage for student profiles.
 
-It is not yet connected to an Express API or PostgreSQL database.
-Profiles, requests, and groups created through the interface are not
-permanently saved or shared between users.
+Profiles created through the form are saved to PostgreSQL. Search retrieves
+those profiles through the API. Saved profiles survive browser refreshes
+and API restarts.
 
-## Run Locally
+Study-request buttons and study-group listings are still local demonstrations.
+Requests are not delivered to other students. Group listings and request
+selections reset when the Search page is left.
 
-Install Node.js 22.12 or newer.
+Authentication, persistent groups, and group membership are not implemented.
+The backend is configured for local development only, not public deployment.
 
-Open the repository folder in VS Code, then select Terminal → New Terminal.
+## Requirements
 
-Run:
+- Node.js 22.12 or newer and npm
+- PostgreSQL running locally on port 5432
+- A local database named study_group_finder
+
+## Database Setup
+
+Create the database once using a PostgreSQL role with permission to create databases:
+
+```sh
+createdb -h localhost -p 5432 study_group_finder
+```
+
+On a Mac using Postgres.app, if createdb is not found, first run:
+
+```sh
+export PATH="/Applications/Postgres.app/Contents/Versions/latest/bin:$PATH"
+```
+
+If the database already exists, reuse it; do not delete it.
+
+## Start the Backend
+
+From the repository root:
+
+```sh
+cd Assignment7/server
+npm ci
+cp .env.example .env
+```
+
+Copy the example only on first setup; do not overwrite an existing .env.
+Review .env and adjust the connection settings for your local PostgreSQL
+installation. The default database role is your operating-system username;
+set PGUSER and PGPASSWORD locally if your installation requires them.
+Never commit or upload .env.
+
+Then run:
+
+```sh
+npm run db:setup
+npm run build
+npm start
+```
+
+If npm specifically reports an unapproved esbuild installation script,
+review it with npm install-scripts ls. The backend uses esbuild through tsx.
+Do not approve unrelated scripts or disable script protections globally.
+
+The API listens at http://127.0.0.1:3001. Keep this terminal running.
+Database setup creates the profiles table if needed and preserves existing rows.
+
+## Start the Frontend
+
+Open a separate terminal at the repository root:
 
 ```sh
 cd Assignment7
@@ -27,102 +82,69 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed in the terminal. Keep the terminal running
-while using the app. Press Control+C to stop the development server.
+Open the Local address printed by Vite. Keep both servers running.
+Vite forwards /api requests to the backend on port 3001 during development.
+Production API routing and deployment are not configured.
 
-## Pages and Routes
+## Pages
 
-| Path | Page | Purpose |
-|------|------|---------|
-| `/` | Home | Landing page |
-| `/profile` | Profile | Create a profile with a name and class codes |
-| `/search` | Search | Search profiles, mark study requests, and create group listings |
-| `/about` | About | Project information |
+| Route | Purpose |
+|-------|---------|
+| / | Home |
+| /profile | Create and save a student profile |
+| /search | Search saved profiles and demonstrate local group interactions |
+| /about | Project information |
 
-Navigation uses React Router without full-page reloads.
+## Profile API
 
-## Current Features
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| GET | /api/health | Check database/table availability |
+| GET | /api/profiles | List saved profiles |
+| GET | /api/profiles/:id | Retrieve one profile |
+| POST | /api/profiles | Validate and create a profile |
 
-### Profile Creation
-- Controlled inputs capture a student's name and comma-separated class codes.
-- Submitted class codes are split into an array and trimmed.
-- Saved profiles are passed to Search through shared React state.
-- A full browser refresh clears profiles created through the form.
+Profile creation accepts a JSON object containing name and classes.
+Classes must be an array of class-code strings. PostgreSQL generates the ID.
+The frontend shows saving, success, and error feedback.
 
-### Profile Search
-- Sample profiles load from `Assignment7/public/data/profiles.json`.
-- Profiles can be filtered by class code using case-insensitive matching.
-- The page displays loading text while fetching sample profiles.
-- A failed fetch displays an error message.
+Profile editing and deletion are not implemented.
 
-### Study Requests
-- Clicking “Request to Study” changes the button to “Requested” and disables it.
-- This is local interface feedback only.
-- No request is sent to another student or stored on a server.
+## Testing
 
-### Study-Group Listings
-- A form creates a group listing with a name and one class code.
-- Created groups appear on the Search page.
-- Groups and request selections reset when the Search page is left.
-- Joining groups and managing membership are not implemented.
-
-## Project Structure
-
-```text
-Assignment7/
-├── public/
-│   └── data/
-│       └── profiles.json
-├── src/
-│   ├── components/
-│   │   └── Header.jsx
-│   ├── pages/
-│   │   ├── Home.jsx
-│   │   ├── Profile.jsx
-│   │   ├── Search.jsx
-│   │   └── About.jsx
-│   ├── App.jsx
-│   └── main.jsx
-├── tests/
-│   └── profiles.test.js
-├── package.json
-└── vite.config.js
-```
-
-## Automated Sample-Profile Tests
-
-From the `Assignment7` folder, run:
+Frontend checks, from Assignment7:
 
 ```sh
+npm run build
 node --test tests/profiles.test.js
 ```
 
-The tests use Node.js's built-in test runner and check that:
+Backend compilation, from Assignment7/server:
 
-- The sample dataset is a nonempty array.
-- Profile IDs are positive integers and unique.
-- Profile names are nonempty strings.
-- Each profile has a nonempty classes array.
-- Class codes are nonempty strings.
+```sh
+npm run build
+```
 
-Recorded local result: 5 tests passed and 0 failed.
+Verified locally:
+- Backend and frontend compilation succeeded.
+- Health, profile-list, and single-profile requests returned 200.
+- Profile creation returned 201 with a database-generated ID.
+- Blank-name creation returned 400.
+- A missing profile returned 404.
+- A saved profile remained available after an API restart.
+- A browser-created profile appeared on Search before and after refresh.
 
-These tests validate sample data only. They do not test the React interface,
-API endpoints, authentication, or database.
+The five automated sample-profile tests check public/data/profiles.json only.
+That fixture is retained for testing but is no longer Search's data source.
+These automated tests do not test the API, browser interface, or database;
+the API and browser checks above were performed manually.
 
 ## Remaining Work
 
-The proposal and checkpoint identify the following unfinished areas:
-
-- Build the Node.js and Express backend.
-- Connect the frontend to database-backed API endpoints.
-- Create the PostgreSQL schema and persistent storage.
-- Implement actual study requests and group membership.
-- Add authentication and protect user-specific operations.
-- Add server-side validation and frontend handling for API errors.
-- Complete integration testing and deployment.
-
-TypeScript was included in the proposed backend stack but is not currently
-implemented.
+- Persistent study groups and real membership/joining workflows
+- Delivery and management of study requests
+- Authentication, authorization, and ownership checks
+- Automated API/database and browser integration tests
+- Deployment configuration and production security hardening
 
 Instant messaging remains a future stretch goal.

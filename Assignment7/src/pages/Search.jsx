@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { fetchProfiles } from "../api/profiles.js";
 
-export default function Search({ extraProfiles = [] }) {
+export default function Search() {
   const [profiles, setProfiles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -10,23 +11,39 @@ export default function Search({ extraProfiles = [] }) {
   const [groupName, setGroupName] = useState("");
   const [groupClass, setGroupClass] = useState("");
 
-  useEffect(() => {
-    fetch("/data/profiles.json")
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
+    useEffect(() => {
+    const controller = new AbortController();
+
+    setLoading(true);
+    setError(null);
+
+    fetchProfiles(controller.signal)
       .then((data) => {
-        console.log(data);
-        setProfiles(data);
+        if (!controller.signal.aborted) {
+          setProfiles(data);
+        }
       })
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          setError(
+            err?.name === "TimeoutError"
+              ? "The request timed out. Check that the API is running and reopen Search to try again."
+              : err instanceof Error
+                ? err.message
+                : "Unable to load profiles."
+          );
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      });
+
+    return () => controller.abort();
   }, []);
 
-  const allProfiles = [...profiles, ...extraProfiles];
-
-  const shown = allProfiles.filter((p) =>
+    const shown = profiles.filter((p) =>
     p.classes.some((c) => c.toLowerCase().includes(filter.toLowerCase()))
   );
 
