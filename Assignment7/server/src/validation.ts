@@ -57,3 +57,79 @@ export function validateProfile(body: unknown): ValidationResult {
     value: { name, classes: [...new Set(classes)] },
   };
 }
+// Study group input validation
+
+export type GroupInput = {
+  name: string;
+  class_code: string;
+};
+
+type GroupValidationResult =
+  | { ok: true; value: GroupInput }
+  | { ok: false; error: string };
+
+export function validateGroup(body: unknown): GroupValidationResult {
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    return {
+      ok: false,
+      error: "Send a JSON object with name and class_code.",
+    };
+  }
+
+  const input = body as Record<string, unknown>;
+
+  if (
+    Object.keys(input).some(
+      (key) => key !== "name" && key !== "class_code"
+    )
+  ) {
+    return {
+      ok: false,
+      error: "Only name and class_code may be submitted.",
+    };
+  }
+
+  if (typeof input.name !== "string") {
+    return {
+      ok: false,
+      error: "Group name must be a string.",
+    };
+  }
+
+  if (typeof input.class_code !== "string") {
+    return {
+      ok: false,
+      error: "Class code must be a string.",
+    };
+  }
+
+  const name = input.name.trim();
+  const class_code = input.class_code.trim();
+
+  if (
+    name.length < 1 ||
+    name.length > 120 ||
+    name.includes("\u0000")
+  ) {
+    return {
+      ok: false,
+      error: "Group name must contain 1 to 120 characters and no null characters.",
+    };
+  }
+
+  if (
+    class_code.length < 1 ||
+    class_code.length > 30 ||
+    class_code.includes("\u0000")
+  ) {
+    return {
+      ok: false,
+      error: "Class code must contain 1 to 30 characters and no null characters.",
+    };
+  }
+
+  return {
+    ok: true,
+    value: { name, class_code },
+  };
+}
