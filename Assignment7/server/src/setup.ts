@@ -7,9 +7,9 @@ try {
 
   await pool.query(schema);
 
-  console.log(
-    "Database setup completed. The profiles table is ready; existing profiles were preserved."
-  );
+ console.log(
+  "Database setup completed. All application tables are ready; existing records were preserved."
+);
 } catch (error: unknown) {
   console.error(
     "Database setup failed. Check that PostgreSQL is running, server/.env is correct, and db/schema.sql exists."

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { pool } from "./db.js";
 import { validateGroup } from "./validation.js";
+import { requireAuth } from "./authMiddleware.js";
 
 export const groupsRouter = Router();
 
@@ -49,7 +50,7 @@ groupsRouter.get("/:id", async (req, res) => {
 });
 
 // POST /api/groups - Validate and save a new study group.
-groupsRouter.post("/", async (req, res) => {
+groupsRouter.post("/", requireAuth, async (req, res) => {
   if (!req.is("application/json")) {
     res.status(415).json({
       error: "Content-Type must be application/json.",

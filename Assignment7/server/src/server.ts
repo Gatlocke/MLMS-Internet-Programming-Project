@@ -29,7 +29,7 @@ try {
   server.listen(port, "127.0.0.1", () => {
     console.log(`Study Group Finder API: http://127.0.0.1:${port}`);
     console.log("Storage: PostgreSQL. Saved profiles survive API restarts.");
-    console.log("Local development only; authentication is not implemented yet.");
+    console.log("Authentication: PostgreSQL-backed sessions enabled.");
   });
 
   let stopping = false;
