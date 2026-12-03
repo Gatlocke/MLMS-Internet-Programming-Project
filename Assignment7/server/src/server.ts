@@ -26,8 +26,10 @@ try {
     await pool.end();
   });
 
-  server.listen(port, "127.0.0.1", () => {
-    console.log(`Study Group Finder API: http://127.0.0.1:${port}`);
+  const host = process.env.HOST ?? "127.0.0.1";
+
+  server.listen(port, host, () => {
+    console.log(`Study Group Finder API: http://${host}:${port}`);
     console.log("Storage: PostgreSQL. Saved profiles survive API restarts.");
     console.log("Local development only; authentication is not implemented yet.");
   });
