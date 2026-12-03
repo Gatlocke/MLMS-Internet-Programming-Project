@@ -12,7 +12,7 @@ Profiles created through the form are saved to PostgreSQL. Search retrieves
 those profiles through the API. Saved profiles survive browser refreshes
 and API restarts.
 
-Study-request buttons and study-group listings are still local demonstrations.
+Study-request buttons and Study groups created on the Search page are saved to PostgreSQL and survive refreshes and API restarts.
 Requests are not delivered to other students. Group listings and request
 selections reset when the Search page is left.
 
@@ -92,7 +92,7 @@ Production API routing and deployment are not configured.
 |-------|---------|
 | / | Home |
 | /profile | Create and save a student profile |
-| /search | Search saved profiles and demonstrate local group interactions |
+| /search | Search saved profiles by name or class code. |
 | /about | Project information |
 
 ## Profile API
@@ -103,6 +103,8 @@ Production API routing and deployment are not configured.
 | GET | /api/profiles | List saved profiles |
 | GET | /api/profiles/:id | Retrieve one profile |
 | POST | /api/profiles | Validate and create a profile |
+| GET | /api/groups | List saved study groups |
+| POST | /api/groups | Validate and create a study group |
 
 Profile creation accepts a JSON object containing name and classes.
 Classes must be an array of class-code strings. PostgreSQL generates the ID.
@@ -141,7 +143,7 @@ the API and browser checks above were performed manually.
 
 ## Remaining Work
 
-- Persistent study groups and real membership/joining workflows
+- Real membership/joining workflows
 - Delivery and management of study requests
 - Authentication, authorization, and ownership checks
 - Automated API/database and browser integration tests
