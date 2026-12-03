@@ -200,3 +200,13 @@ the API and browser checks above were performed manually.
 - Deployment configuration and production security hardening
 
 Instant messaging remains a future stretch goal.
+
+## AI Disclosure
+
+### ChatGPT (OpenAI)
+
+ChatGPT was used as a supplemental development tool throughout the Study Group Finder project. It assisted with backend development, PostgreSQL database design and integration, REST API implementation, authentication development, debugging, testing, Git version control, and technical documentation.
+
+AI-generated suggestions and code were reviewed, adapted, implemented, and tested during development. ChatGPT also assisted with troubleshooting database connectivity, resolving programming errors, and understanding the interaction between the frontend, backend, and database.
+
+Authentication and authorization functionality was developed and tested on a separate feature branch and is not currently integrated into the main application. AI assistance supplemented the development process and supported my understanding of the technologies used throughout the project.
