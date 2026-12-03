@@ -24,6 +24,34 @@ Pages
 - Search: study groups, requests, search, and profiles.
 - About: bios of the team.
 
+## User Roles
+
+Role                       Who they are                                 What they can do              
+- Visitor                  - Someone who isn't logged in	              - View the Home and About pages
+- Student                  - A logged-in member                         - Create and edit their own profile, search profiles, send study requests, accept or decline requests sent to them, create study groups
+- Group Owner              - A student who created a group              - Everything a student can do, plus approve or remove members and edit or delete their own group
+- Admin                    - A teammate or instructor                   - Remove inappropriate profiles or groups
+
+## Workflows
+
+1. Open the App (Flow A)
+- A visitor registers and logs in.
+- They add their name and classes to a profile.
+- They are a student now.
+
+2. Search for a study partner (Flow B)
+- The student opens Search and uses class code or name filters.
+- Another student receives a study request from them.
+- It is displayed to the other student under "My Requests."
+- The sender is notified of the student's decision to accept or reject.
+
+3. Form and manage a study group
+- A group is formed by a student and given a name and class code.
+- They gain ownership of the group.
+- Other students ask to join.
+- Every request is approved or rejected by the owner.
+- Members are listed on the group page.
+
 ## Current Status
 
 The application uses React and React Router for the frontend, with a
