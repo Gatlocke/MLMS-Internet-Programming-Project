@@ -26,7 +26,7 @@ Pages
 
 ## User Roles
 
-Role                       Who they are                                 What they can do              
+Role, Who they are, What they can do              
 - Visitor                  - Someone who isn't logged in	              - View the Home and About pages
 - Student                  - A logged-in member                         - Create and edit their own profile, search profiles, send study requests, accept or decline requests sent to them, create study groups
 - Group Owner              - A student who created a group              - Everything a student can do, plus approve or remove members and edit or delete their own group
