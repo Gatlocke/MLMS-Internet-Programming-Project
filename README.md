@@ -1,7 +1,28 @@
 # Study Group Finder — MLMS
 
-Study Group Finder helps students find classmates studying the same subjects
+## Study Group Finder: Project Overview
+
+The idea
+- Study Group Finder helps students find classmates studying the same subjects
 and organize study groups for exams.
+
+How it works
+
+Flow A: Create a profile
+- On the Profile page, a student inputs their name and classes.
+- The database contains the profile.
+
+Flow B: Search and connect
+- A student browses other profiles on the Search page.
+- They have the option to search by class code or name.
+- Another student could be sent a study request from another student.
+- Students can set up a study group and post it on the page.
+
+Pages
+-Home: an overview of the app with links to get started.
+- Profile: the profile setup form.
+- Search: study groups, requests, search, and profiles.
+- About: bios of the team.
 
 ## Current Status
 
