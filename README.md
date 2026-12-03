@@ -210,3 +210,11 @@ ChatGPT was used as a supplemental development tool throughout the Study Group F
 AI-generated suggestions and code were reviewed, adapted, implemented, and tested during development. ChatGPT also assisted with troubleshooting database connectivity, resolving programming errors, and understanding the interaction between the frontend, backend, and database.
 
 Authentication and authorization functionality was developed and tested on a separate feature branch and is not currently integrated into the main application. AI assistance supplemented the development process and supported my understanding of the technologies used throughout the project.
+
+## Live Application
+
+[Launch Study Group Finder](https://mlms-internet-programming-project.onrender.com/)
+
+The application is hosted on Render using a React frontend,
+TypeScript/Express backend, and cloud PostgreSQL database.
+This deployment is intended for academic demonstration purposes.
