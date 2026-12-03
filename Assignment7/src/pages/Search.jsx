@@ -43,9 +43,12 @@ export default function Search() {
     return () => controller.abort();
   }, []);
 
-    const shown = profiles.filter((p) =>
-    p.classes.some((c) => c.toLowerCase().includes(filter.toLowerCase()))
-  );
+    const query = filter.trim().toLowerCase();
+    const shown = profiles.filter(
+      (p) =>
+        p.name.toLowerCase().includes(query) ||
+        p.classes.some((c) => c.toLowerCase().includes(query))
+    );
 
   const sendRequest = (id) => {
     setRequested([...requested, id]);
@@ -64,10 +67,11 @@ export default function Search() {
       {loading && <p>Loading profiles...</p>}
       {error && <p>Could not load profiles: {error}</p>}
       <input
-        placeholder="Filter by class code"
+        placeholder="Search by name or class code"
         value={filter}
         onChange={(e) => setFilter(e.target.value)}
       />
+      {profiles.length > 0 && shown.length === 0 && <p>No matching students.</p>}
       <ul>
         {shown.map((p) => (
           <li key={p.id}>
