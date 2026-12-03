@@ -19,7 +19,9 @@ CREATE TABLE IF NOT EXISTS profiles (
   CONSTRAINT profiles_classes_no_empty_strings
     CHECK (array_position(classes, '') IS NULL)
 
-  CREATE TABLE IF NOT EXISTS study_requests (
+ );
+
+CREATE TABLE IF NOT EXISTS study_requests (
   id SERIAL PRIMARY KEY,
   from_profile_id INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
   to_profile_id INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
@@ -28,5 +30,12 @@ CREATE TABLE IF NOT EXISTS profiles (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK (from_profile_id <> to_profile_id),
   UNIQUE (from_profile_id, to_profile_id)
-  );
+  ); 
+
+  CREATE TABLE IF NOT EXISTS study_groups (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  class_code TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+

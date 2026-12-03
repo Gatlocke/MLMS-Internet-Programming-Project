@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { fetchProfiles } from "../api/profiles.js";
+import { fetchProfiles } from "../api/profile.js";
 import ClassTags from "../components/ClassTags.jsx";
+import { fetchGroups, createGroup as saveGroup } from "../api/groups.js";
 
 export default function Search() {
   const [profiles, setProfiles] = useState([]);
@@ -11,6 +12,7 @@ export default function Search() {
   const [groups, setGroups] = useState([]);
   const [groupName, setGroupName] = useState("");
   const [groupClass, setGroupClass] = useState("");
+  const [groupError, setGroupError] = useState(null);
 
     useEffect(() => {
     const controller = new AbortController();
@@ -44,6 +46,16 @@ export default function Search() {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+  const controller = new AbortController();
+  fetchGroups(controller.signal)
+    .then(setGroups)
+    .catch((err) => {
+      if (err.name !== "AbortError") setGroupError(err.message);
+    });
+  return () => controller.abort();
+}, []);
+
     const query = filter.trim().toLowerCase();
     const shown = profiles.filter(
       (p) =>
@@ -55,12 +67,18 @@ export default function Search() {
     setRequested([...requested, id]);
   };
 
-  const createGroup = (e) => {
-    e.preventDefault();
-    setGroups([...groups, { id: Date.now(), name: groupName, classCode: groupClass }]);
+   const createGroup = async (e) => {
+  e.preventDefault();
+  setGroupError(null);
+  try {
+    const saved = await saveGroup({ name: groupName, classCode: groupClass });
+    setGroups((current) => [saved, ...current]);
     setGroupName("");
     setGroupClass("");
-  };
+  } catch (err) {
+    setGroupError(err.message);
+  }
+};
 
   return (
     <div>
