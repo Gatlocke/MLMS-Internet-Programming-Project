@@ -16,7 +16,7 @@ export default function Home() {
           classes.
         </li>
         <li>
-          <Link to="/search">Search for students</Link> by class code.
+          <Link to="/search">Search for students</Link> by class code or by name.
         </li>
         <li>Request to study together, or create a study group.</li>
       </ol>
