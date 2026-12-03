@@ -5,7 +5,7 @@ import Home from "./pages/Home";
 import Profile from "./pages/Profile";
 import Search from "./pages/Search";
 import About from "./pages/About";
-import { createProfile } from "./api/profiles.js";
+import { createProfile } from "./api/profile.js";
 
 const App = () => {
   return (

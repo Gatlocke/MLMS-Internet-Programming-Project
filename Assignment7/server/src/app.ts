@@ -2,6 +2,8 @@ import express from "express";
 import type { ErrorRequestHandler } from "express";
 import { pool } from "./db.js";
 import { profilesRouter } from "./profiles.js";
+import { createGroupsRouter } from "./groups.js";
+import { createRequestsRouter } from "./requests.js";
 
 export const app = express();
 
@@ -18,6 +20,8 @@ app.get("/api/health", async (_req, res) => {
 });
 
 app.use("/api/profiles", profilesRouter);
+app.use("/api/groups", createGroupsRouter(pool));
+app.use("/api/requests", createRequestsRouter(pool));
 
 app.use((_req, res) => {
   res.status(404).json({ error: "Route not found." });

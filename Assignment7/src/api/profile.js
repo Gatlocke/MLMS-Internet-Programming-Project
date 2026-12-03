@@ -14,7 +14,7 @@ function isProfile(value) {
   );
 }
 
-async function requestJson(url, options = {}) {
+export async function requestJson(url, options = {}) {
   const timeout = AbortSignal.timeout(10000);
   const signal = options.signal
     ? AbortSignal.any([options.signal, timeout])
