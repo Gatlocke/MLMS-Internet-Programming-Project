@@ -19,7 +19,7 @@ Flow B: Search and connect
 - Students can set up a study group and post it on the page.
 
 Pages
--Home: an overview of the app with links to get started.
+- Home: an overview of the app with links to get started.
 - Profile: the profile setup form.
 - Search: study groups, requests, search, and profiles.
 - About: bios of the team.
