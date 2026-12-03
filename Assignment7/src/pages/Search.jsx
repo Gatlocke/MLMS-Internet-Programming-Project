@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchProfiles } from "../api/profiles.js";
+import ClassTags from "../components/ClassTags.jsx";
 
 export default function Search() {
   const [profiles, setProfiles] = useState([]);
@@ -75,7 +76,7 @@ export default function Search() {
       <ul>
         {shown.map((p) => (
           <li key={p.id}>
-            {p.name}: {p.classes.join(", ")}{" "}
+            <ClassTags classes={p.classes} />{" "}
             <button
               onClick={() => sendRequest(p.id)}
               disabled={requested.includes(p.id)}
