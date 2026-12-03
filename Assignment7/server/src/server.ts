@@ -35,10 +35,11 @@ try {
 
   server.listen(port, host, () => {
     console.log(`Study Group Finder: http://${host}:${port}`);
-    console.log("Storage: PostgreSQL");
+    console.log("Storage: PostgreSQL. Saved profiles survive API restarts.");
     console.log(
       `Environment: ${process.env.NODE_ENV ?? "development"}`
     );
+    console.log("Authentication is not implemented yet.");
   });
 
   let stopping = false;
