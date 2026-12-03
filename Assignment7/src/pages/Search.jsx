@@ -76,7 +76,7 @@ export default function Search() {
       <ul>
         {shown.map((p) => (
           <li key={p.id}>
-            <ClassTags classes={p.classes} />{" "}
+            {p.name}: <ClassTags classes={p.classes} />{" "}
             <button
               onClick={() => sendRequest(p.id)}
               disabled={requested.includes(p.id)}
