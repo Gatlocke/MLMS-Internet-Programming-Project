@@ -13,8 +13,7 @@ those profiles through the API. Saved profiles survive browser refreshes
 and API restarts.
 
 Study-request buttons and Study groups created on the Search page are saved to PostgreSQL and survive refreshes and API restarts.
-Requests are not delivered to other students. Group listings and request
-selections reset when the Search page is left.
+Study groups and study requests are saved to PostgreSQL and survive refreshes and API restarts. Without authentication, the student sending or answering a request is chosen from an 'I am' dropdown on the Search page.
 
 Authentication, persistent groups, and group membership are not implemented.
 The backend is configured for local development only, not public deployment.
@@ -104,7 +103,10 @@ Production API routing and deployment are not configured.
 | GET | /api/profiles/:id | Retrieve one profile |
 | POST | /api/profiles | Validate and create a profile |
 | GET | /api/groups | List saved study groups |
-| POST | /api/groups | Validate and create a study group |
+| POST | /api/groups | Create a study group |
+| GET | /api/requests?profileId=ID | List requests sent or received by a profile |
+| POST | /api/requests | Send a study request |
+| PATCH | /api/requests/:id | Accept or decline a request |
 
 Profile creation accepts a JSON object containing name and classes.
 Classes must be an array of class-code strings. PostgreSQL generates the ID.
@@ -144,7 +146,6 @@ the API and browser checks above were performed manually.
 ## Remaining Work
 
 - Real membership/joining workflows
-- Delivery and management of study requests
 - Authentication, authorization, and ownership checks
 - Automated API/database and browser integration tests
 - Deployment configuration and production security hardening
